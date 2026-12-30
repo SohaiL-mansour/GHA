@@ -2,7 +2,7 @@
   const data = window.SITE_DATA;
   const $ = (s, root = document) => root.querySelector(s);
   const $$ = (s, root = document) => [...root.querySelectorAll(s)];
-  let lang = localStorage.getItem('gharam-language') === 'en' ? 'en' : 'ar';
+  let lang = 'en';
   let activeCategory = 'all';
   let activeTrack = 0;
   let player = null;
@@ -131,7 +131,7 @@
   let toastTimeout; function showToast(message) { const toast=$('#toast'); toast.textContent=message; toast.classList.add('show'); clearTimeout(toastTimeout); toastTimeout=setTimeout(()=>toast.classList.remove('show'),3300); }
   $('#contactForm').addEventListener('submit',async e => { e.preventDefault(); if(!data.contactEndpoint) { showToast(t('sentDemo')); return; } const button=$('.form-submit'); button.disabled=true; try { const response=await fetch(data.contactEndpoint,{method:'POST',body:new FormData(e.currentTarget),headers:{Accept:'application/json'}}); if(!response.ok) throw new Error('Request failed'); e.currentTarget.reset(); showToast(t('sentOk')); } catch { showToast(t('sendError')); } finally { button.disabled=false; } });
 
-  $('.lang-toggle').addEventListener('click',()=>{lang=lang==='ar'?'en':'ar';localStorage.setItem('gharam-language',lang);applyLanguage();});
+  $('.lang-toggle').addEventListener('click',()=>{lang=lang==='ar'?'en':'ar';applyLanguage();});
   const menu=$('.menu-toggle'); menu.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(open));$('.nav-links').classList.toggle('open',open);});
   $$('.nav-links a').forEach(link=>link.addEventListener('click',()=>{$('.nav-links').classList.remove('open');menu.setAttribute('aria-expanded','false');}));
   function countUp(el) { const end=Number(el.dataset.count); const suffix=el.textContent.includes('B')?'B+':(el.textContent.trim().endsWith('+')?'+':''); if(matchMedia('(prefers-reduced-motion: reduce)').matches){el.textContent=`${end}${suffix}`;return;} const start=performance.now(),duration=1100; const tick=now=>{const p=Math.min(1,(now-start)/duration);const value=Math.round(end*(1-Math.pow(1-p,3)));el.textContent=`${value}${suffix}`;if(p<1)requestAnimationFrame(tick);};requestAnimationFrame(tick); }
